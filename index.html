@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#b94a24" />
+    <meta
+      name="description"
+      content="Share an honest, editable review of your recent visit. Nothing is posted automatically."
+    />
+    <title>Share your experience</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="businesses.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="customer-page">
+    <main class="page-shell">
+      <section class="review-card" aria-live="polite">
+        <div id="demoBanner" class="demo-banner" hidden>
+          Demo mode — configure your café in <code>businesses.js</code> before printing a QR.
+        </div>
+
+        <header class="business-header">
+          <div id="brandMark" class="brand-mark" aria-hidden="true">RF</div>
+          <div>
+            <p id="businessType" class="eyebrow">Local business</p>
+            <h1 id="businessName">Your visit matters</h1>
+          </div>
+          <span class="time-pill">About 45 sec</span>
+        </header>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-copy">
+            <span id="progressLabel">Step 1 of 3</span>
+            <span id="progressHint">Your experience</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="1"
+            aria-valuemax="3"
+            aria-valuenow="1"
+          >
+            <span id="progressBar"></span>
+          </div>
+        </div>
+
+        <div id="errorState" class="state-panel error-panel" hidden>
+          <div class="state-icon" aria-hidden="true">!</div>
+          <h2>This QR is not configured yet</h2>
+          <p>
+            Please tell a team member that this review link needs to be activated.
+          </p>
+        </div>
+
+        <section id="stepRating" class="flow-step">
+          <div class="step-heading">
+            <p class="kicker">A quick, honest check-in</p>
+            <h2>How was your experience?</h2>
+            <p>Select the rating that genuinely reflects your visit.</p>
+          </div>
+
+          <fieldset class="rating-fieldset">
+            <legend class="sr-only">Choose a rating from one to five</legend>
+            <div id="ratingChoices" class="rating-choices"></div>
+          </fieldset>
+
+          <div class="step-actions">
+            <button id="ratingContinue" class="button button-primary" type="button" disabled>
+              Continue
+            </button>
+            <button class="button button-quiet direct-google" type="button">
+              Skip helper — write directly on Google
+            </button>
+          </div>
+        </section>
+
+        <section id="stepDetails" class="flow-step" hidden>
+          <button class="back-button" type="button" data-back="rating">
+            <span aria-hidden="true">←</span> Back
+          </button>
+
+          <div class="step-heading">
+            <p class="kicker">Keep it accurate</p>
+            <h2>What stood out?</h2>
+            <p>Choose only the points that match your real experience.</p>
+          </div>
+
+          <div class="topic-section positive-section">
+            <div class="topic-title">
+              <span class="sentiment-dot good-dot" aria-hidden="true"></span>
+              <h3>What went well?</h3>
+            </div>
+            <div id="positiveTopics" class="topic-grid" aria-label="Positive topics"></div>
+          </div>
+
+          <div class="topic-section improvement-section">
+            <div class="topic-title">
+              <span class="sentiment-dot improve-dot" aria-hidden="true"></span>
+              <h3>What could be improved?</h3>
+            </div>
+            <div id="improvementTopics" class="topic-grid" aria-label="Improvement topics"></div>
+          </div>
+
+          <label class="note-field" for="customerNote">
+            <span>Anything specific? <small>Optional</small></span>
+            <textarea
+              id="customerNote"
+              rows="3"
+              maxlength="280"
+              placeholder="Add one detail in your own words…"
+            ></textarea>
+            <span class="character-count"><span id="characterCount">0</span>/280</span>
+          </label>
+
+          <p id="detailError" class="inline-error" role="alert" hidden>
+            Choose at least one point or add a short note so the review stays personal.
+          </p>
+
+          <div class="step-actions">
+            <button id="createDraft" class="button button-primary" type="button">
+              Create my editable review
+            </button>
+            <button class="button button-quiet direct-google" type="button">
+              Skip helper — write directly on Google
+            </button>
+          </div>
+        </section>
+
+        <section id="stepReview" class="flow-step" hidden>
+          <button class="back-button" type="button" data-back="details">
+            <span aria-hidden="true">←</span> Edit my answers
+          </button>
+
+          <div class="step-heading">
+            <p class="kicker">You stay in control</p>
+            <h2>Review and edit your words</h2>
+            <p>Change anything below before continuing. Nothing is posted automatically.</p>
+          </div>
+
+          <label class="draft-field" for="reviewDraft">
+            <span>Your editable draft</span>
+            <textarea id="reviewDraft" rows="8" maxlength="1200"></textarea>
+            <span class="character-count"><span id="draftCharacterCount">0</span>/1200</span>
+          </label>
+
+          <div class="copy-row">
+            <button id="copyDraft" class="button button-secondary" type="button">
+              Copy review
+            </button>
+            <span id="copyStatus" class="copy-status" role="status"></span>
+          </div>
+
+          <button id="googleContinue" class="button button-google" type="button">
+            Copy and continue to Google
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <p class="handoff-note">
+            On Google, paste the draft, make any final changes, choose your rating again and
+            press <strong>Post</strong>. This page cannot post for you.
+          </p>
+
+          <a id="whatsappFeedback" class="private-feedback" href="#" target="_blank" rel="noopener" hidden>
+            Prefer to message the business privately on WhatsApp?
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button id="startOver" class="button button-quiet" type="button">Start over</button>
+        </section>
+
+        <footer class="privacy-strip">
+          <span aria-hidden="true">◉</span>
+          <p>
+            Your answers stay on this device unless you choose to continue to Google or WhatsApp.
+            <a href="privacy.html">Privacy details</a>
+          </p>
+        </footer>
+      </section>
+
+      <p class="powered-by">ReviewFlow Static · Honest feedback, customer controlled</p>
+    </main>
+
+    <noscript>
+      <div class="noscript-message">JavaScript is required to use this review assistant.</div>
+    </noscript>
+  </body>
+</html>

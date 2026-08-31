@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#1f382d" />
+    <title>ReviewFlow · Café setup and QR kit</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="setup.css" />
+    <script src="businesses.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+    <script src="setup.js" defer></script>
+  </head>
+  <body class="setup-page">
+    <main class="setup-shell">
+      <header class="setup-header">
+        <div>
+          <p class="setup-eyebrow">ReviewFlow Static</p>
+          <h1>Business setup & QR kit</h1>
+          <p>
+            Configure a client, update the public configuration file and prepare their QR.
+            No database is used.
+          </p>
+        </div>
+        <a class="setup-preview-link" href="./?business=demo" target="_blank" rel="noopener">
+          Open customer demo ↗
+        </a>
+      </header>
+
+      <div class="security-note">
+        <strong>Public static tool:</strong> this page cannot change your live GitHub files.
+        Never enter passwords, API keys or confidential details here.
+      </div>
+
+      <div class="setup-layout">
+        <section class="setup-card setup-form-card">
+          <div class="section-number">01</div>
+          <div class="section-heading">
+            <h2>Client details</h2>
+            <p>Use the official “Get more reviews” URL from the owner’s Google Business Profile.</p>
+          </div>
+
+          <div class="existing-row">
+            <label for="existingBusiness">Load an existing business</label>
+            <select id="existingBusiness">
+              <option value="">Create a new business</option>
+            </select>
+          </div>
+
+          <form id="businessForm" novalidate>
+            <div class="form-grid">
+              <label>
+                <span>Business name</span>
+                <input id="setupName" type="text" maxlength="80" placeholder="Café Blue" required />
+              </label>
+
+              <label>
+                <span>Business type</span>
+                <select id="setupType">
+                  <option>Café</option>
+                  <option>Restaurant</option>
+                  <option>Bar</option>
+                  <option>Bakery</option>
+                  <option>Shop</option>
+                  <option>Salon</option>
+                  <option>Local business</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Unique link name</span>
+                <div class="prefix-input">
+                  <span>?business=</span>
+                  <input id="setupSlug" type="text" maxlength="60" placeholder="cafe-blue" required />
+                </div>
+              </label>
+
+              <label>
+                <span>Brand colour</span>
+                <div class="color-input">
+                  <input id="setupAccent" type="color" value="#b94a24" />
+                  <input id="setupAccentText" type="text" value="#b94a24" maxlength="7" />
+                </div>
+              </label>
+            </div>
+
+            <label class="full-field">
+              <span>Official direct Google review URL</span>
+              <input
+                id="setupGoogleUrl"
+                type="url"
+                placeholder="https://g.page/r/…/review"
+                required
+              />
+              <small>Normal Google Search or Maps search-result links will not work here.</small>
+            </label>
+
+            <label class="full-field">
+              <span>WhatsApp number <small>Optional private-feedback route</small></span>
+              <input id="setupWhatsapp" type="tel" placeholder="919876543210" />
+              <small>Include country code and digits only. Example for India: 91 followed by 10 digits.</small>
+            </label>
+
+            <label class="full-field">
+              <span>Review topics <small>Comma separated</small></span>
+              <textarea id="setupTopics" rows="3">Food quality, Taste, Service, Cleanliness, Value for money, Ambience, Portion size, Speed</textarea>
+            </label>
+
+            <label class="full-field">
+              <span>Your GitHub Pages base URL</span>
+              <input
+                id="setupBaseUrl"
+                type="url"
+                placeholder="https://YOUR-USERNAME.github.io/reviewflow-static/"
+                required
+              />
+              <small>Keep the final slash. This address is encoded into the printed QR.</small>
+            </label>
+
+            <p id="setupError" class="setup-error" role="alert" hidden></p>
+
+            <button class="setup-primary" type="submit">Generate client kit</button>
+          </form>
+        </section>
+
+        <aside class="setup-guide">
+          <div class="guide-card">
+            <span>Before setup</span>
+            <ol>
+              <li>Confirm the café owner approved the service.</li>
+              <li>Collect the official direct Google review link.</li>
+              <li>Agree on honest topics and the business colour.</li>
+              <li>Never promise automatic reviews or five-star reviews.</li>
+            </ol>
+          </div>
+          <div class="guide-card muted-guide">
+            <span>Static limitation</span>
+            <p>
+              This version does not record scans, ratings or customer feedback. Sell it as a QR
+              review assistant and setup service—not as an analytics dashboard.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <section id="kitResult" class="result-section" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="setup-eyebrow">Generated successfully</p>
+            <h2>Client handover kit</h2>
+          </div>
+          <button id="resetSetup" class="text-button" type="button">Create another</button>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-card link-card">
+            <span class="result-label">Customer URL</span>
+            <p id="generatedUrl"></p>
+            <div class="result-actions">
+              <button id="copyUrl" class="small-button" type="button">Copy URL</button>
+              <a id="openCustomerPage" class="small-button outline-button" target="_blank" rel="noopener">
+                Test page ↗
+              </a>
+            </div>
+            <span id="urlCopyStatus" class="mini-status" role="status"></span>
+          </article>
+
+          <article class="result-card config-card">
+            <span class="result-label">Publish the business</span>
+            <p>Download the updated file and replace <code>businesses.js</code> in GitHub.</p>
+            <button id="downloadConfig" class="small-button" type="button">
+              Download updated businesses.js
+            </button>
+          </article>
+
+          <article class="result-card qr-card">
+            <span class="result-label">QR code</span>
+            <div id="qrCode" class="qr-output" aria-label="Generated QR code"></div>
+            <p id="qrFallback" class="qr-fallback" hidden>
+              The QR library did not load. Check your connection and reload this page.
+            </p>
+            <button id="downloadQr" class="small-button" type="button">Download PNG</button>
+          </article>
+
+          <article class="result-card handover-card">
+            <span class="result-label">Café handover</span>
+            <ul>
+              <li>Test the QR on both Android and iPhone.</li>
+              <li>Confirm the correct Google Business Profile opens.</li>
+              <li>Print only after the live URL works.</li>
+              <li>Place near payment, tables or takeaway collection.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="print-controls">
+          <button id="printTent" class="setup-primary" type="button">Print counter card</button>
+          <p>Print at 100% scale. A5 portrait or thick card works well.</p>
+        </div>
+      </section>
+
+      <section id="printArea" class="print-area" aria-hidden="true">
+        <div class="print-brand">REVIEWFLOW</div>
+        <p class="print-kicker">Your experience matters</p>
+        <h2 id="printBusinessName">Café Blue</h2>
+        <p class="print-message">Enjoyed your visit—or saw something we can improve?</p>
+        <div id="printQrCode" class="print-qr"></div>
+        <h3>Scan to share an honest review</h3>
+        <p class="print-helper">Open with your phone camera · About 45 seconds</p>
+        <div class="print-footer">Nothing is posted automatically. You control the final review.</div>
+      </section>
+    </main>
+  </body>
+</html>
